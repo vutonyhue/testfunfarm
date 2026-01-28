@@ -1,0 +1,1093 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ========== ANGEL COMPANION ANIMATIONS ========== */
+
+/* Bay lượn nhẹ nhàng khi idle */
+@keyframes angel-float {
+  0%, 100% { 
+    transform: translateY(0) rotate(-2deg); 
+  }
+  25% { 
+    transform: translateY(-12px) rotate(0deg); 
+  }
+  50% { 
+    transform: translateY(-8px) rotate(2deg); 
+  }
+  75% { 
+    transform: translateY(-15px) rotate(0deg); 
+  }
+}
+
+/* Di theo chuột nhanh hơn */
+@keyframes angel-follow {
+  0%, 100% { 
+    transform: translateY(-5px) rotate(-3deg) scale(1.02); 
+  }
+  50% { 
+    transform: translateY(-10px) rotate(3deg) scale(1.02); 
+  }
+}
+
+/* Nhảy múa xoay vòng */
+@keyframes angel-dance {
+  0% { 
+    transform: rotate(0deg) scale(1) translateY(0); 
+  }
+  25% { 
+    transform: rotate(15deg) scale(1.08) translateY(-15px); 
+  }
+  50% { 
+    transform: rotate(-12deg) scale(1) translateY(-8px); 
+  }
+  75% { 
+    transform: rotate(10deg) scale(1.05) translateY(-12px); 
+  }
+  100% { 
+    transform: rotate(0deg) scale(1) translateY(0); 
+  }
+}
+
+/* Ngủ gật - đầu gục */
+@keyframes angel-sleep {
+  0%, 100% { 
+    transform: rotate(-8deg) translateY(0); 
+  }
+  50% { 
+    transform: rotate(-15deg) translateY(5px); 
+  }
+}
+
+/* Thức dậy - vươn vai */
+@keyframes angel-wake {
+  0% { 
+    transform: rotate(-15deg) scale(0.95); 
+  }
+  50% { 
+    transform: rotate(5deg) scale(1.1); 
+  }
+  100% { 
+    transform: rotate(0deg) scale(1); 
+  }
+}
+
+/* Ngồi yên trên vật */
+@keyframes angel-sit {
+  0%, 100% { 
+    transform: translateY(0) rotate(0deg); 
+  }
+  50% { 
+    transform: translateY(-3px) rotate(2deg); 
+  }
+}
+
+/* Ẩn đi */
+@keyframes angel-hide {
+  0% { 
+    transform: scale(1) translateY(0); 
+    opacity: 1;
+  }
+  100% { 
+    transform: scale(0) translateY(50px); 
+    opacity: 0;
+  }
+}
+
+/* Xuất hiện bất ngờ */
+@keyframes angel-appear {
+  0% { 
+    transform: scale(0) rotate(-180deg); 
+    opacity: 0;
+  }
+  60% { 
+    transform: scale(1.2) rotate(15deg); 
+    opacity: 1;
+  }
+  100% { 
+    transform: scale(1) rotate(0deg); 
+    opacity: 1;
+  }
+}
+
+/* Phấn khích vui vẻ */
+@keyframes angel-excited {
+  0%, 100% { 
+    transform: translateY(0) scale(1) rotate(0deg); 
+  }
+  25% { 
+    transform: translateY(-20px) scale(1.1) rotate(8deg); 
+  }
+  50% { 
+    transform: translateY(-10px) scale(1.05) rotate(-5deg); 
+  }
+  75% { 
+    transform: translateY(-18px) scale(1.08) rotate(5deg); 
+  }
+}
+
+/* Chữ Z bay lên khi ngủ */
+@keyframes zzz-float {
+  0% { 
+    opacity: 1; 
+    transform: translateY(0) translateX(0) scale(0.5); 
+  }
+  100% { 
+    opacity: 0; 
+    transform: translateY(-40px) translateX(25px) scale(1.3); 
+  }
+}
+
+/* Sparkle biến mất */
+@keyframes sparkle-fade {
+  0% { 
+    opacity: 1; 
+    transform: scale(1) rotate(0deg); 
+  }
+  100% { 
+    opacity: 0; 
+    transform: scale(0.3) rotate(180deg) translateY(-20px); 
+  }
+}
+
+/* Animation utility classes */
+.animate-angel-float {
+  animation: angel-float 3s ease-in-out infinite;
+}
+
+.animate-angel-follow {
+  animation: angel-follow 0.6s ease-in-out infinite;
+}
+
+.animate-angel-dance {
+  animation: angel-dance 1.5s ease-in-out infinite;
+}
+
+.animate-angel-sleep {
+  animation: angel-sleep 2s ease-in-out infinite;
+}
+
+.animate-angel-wake {
+  animation: angel-wake 1s ease-out forwards;
+}
+
+.animate-angel-sit {
+  animation: angel-sit 2.5s ease-in-out infinite;
+}
+
+.animate-angel-hide {
+  animation: angel-hide 0.5s ease-in forwards;
+}
+
+.animate-angel-appear {
+  animation: angel-appear 0.8s ease-out forwards;
+}
+
+.animate-angel-excited {
+  animation: angel-excited 0.5s ease-in-out infinite;
+}
+
+.animate-zzz-float {
+  animation: zzz-float 2s ease-out infinite;
+}
+
+.animate-sparkle-fade {
+  animation: sparkle-fade 0.8s ease-out forwards;
+}
+
+/* ========== END ANGEL ANIMATIONS ========== */
+
+@layer base {
+  :root {
+    /* Nature-inspired green palette */
+    --background: 120 20% 98%;
+    --foreground: 150 30% 10%;
+
+    --card: 120 15% 99%;
+    --card-foreground: 150 30% 10%;
+
+    --popover: 120 15% 99%;
+    --popover-foreground: 150 30% 10%;
+
+    /* Lush green primary */
+    --primary: 142 70% 35%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 142 70% 45%;
+
+    /* Ocean blue secondary */
+    --secondary: 195 80% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Golden accent */
+    --accent: 42 90% 55%;
+    --accent-foreground: 30 50% 15%;
+
+    --muted: 120 10% 94%;
+    --muted-foreground: 150 15% 40%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 15% 88%;
+    --input: 120 15% 88%;
+    --ring: 142 70% 35%;
+
+    --radius: 1rem;
+
+    /* Custom tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(142 70% 35%) 0%, hsl(160 60% 40%) 50%, hsl(195 80% 45%) 100%);
+    --gradient-earth: linear-gradient(180deg, hsl(42 90% 55%) 0%, hsl(32 80% 50%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(142 70% 45% / 0.3) 0%, transparent 70%);
+    --gradient-card: linear-gradient(180deg, hsl(120 15% 99%) 0%, hsl(120 20% 97%) 100%);
+    
+    --shadow-soft: 0 4px 20px -4px hsl(142 70% 35% / 0.15);
+    --shadow-glow: 0 0 40px hsl(142 70% 45% / 0.25);
+    --shadow-card: 0 8px 32px -8px hsl(150 30% 10% / 0.1);
+
+    --sidebar-background: 120 15% 97%;
+    --sidebar-foreground: 150 30% 10%;
+    --sidebar-primary: 142 70% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 120 10% 94%;
+    --sidebar-accent-foreground: 150 30% 10%;
+    --sidebar-border: 120 15% 88%;
+    --sidebar-ring: 142 70% 35%;
+  }
+
+  .dark {
+    --background: 150 30% 5%;
+    --foreground: 120 20% 95%;
+
+    --card: 150 25% 8%;
+    --card-foreground: 120 20% 95%;
+
+    --popover: 150 25% 8%;
+    --popover-foreground: 120 20% 95%;
+
+    --primary: 142 70% 45%;
+    --primary-foreground: 150 30% 5%;
+    --primary-glow: 142 70% 55%;
+
+    --secondary: 195 80% 50%;
+    --secondary-foreground: 195 90% 10%;
+
+    --accent: 42 90% 60%;
+    --accent-foreground: 30 50% 10%;
+
+    --muted: 150 20% 15%;
+    --muted-foreground: 120 15% 60%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 20% 18%;
+    --input: 150 20% 18%;
+    --ring: 142 70% 45%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(142 70% 25%) 0%, hsl(160 60% 30%) 50%, hsl(195 80% 35%) 100%);
+    --shadow-glow: 0 0 60px hsl(142 70% 45% / 0.3);
+
+    --sidebar-background: 150 25% 8%;
+    --sidebar-foreground: 120 20% 95%;
+    --sidebar-primary: 142 70% 45%;
+    --sidebar-primary-foreground: 150 30% 5%;
+    --sidebar-accent: 150 20% 15%;
+    --sidebar-accent-foreground: 120 20% 95%;
+    --sidebar-border: 150 20% 18%;
+    --sidebar-ring: 142 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply text-foreground antialiased;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background với hiệu ứng gió nhẹ đung đưa */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -1%;
+    left: -1%;
+    right: -1%;
+    bottom: -1%;
+    background: url('/background-farm.jpg') center center / cover no-repeat;
+    z-index: -2;
+    animation: gentle-wind 15s ease-in-out infinite;
+    transform-origin: center center;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* Page wrapper với overlay trắng nhẹ ở trung tâm - thấy rõ background */
+  .page-wrapper {
+    background: transparent;
+    min-height: 100vh;
+  }
+
+  /* Content area với overlay trắng nhẹ để đọc chữ */
+  .content-overlay {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(2px);
+  }
+
+  /* Main content với glass effect */
+  .main-content {
+    background: hsl(var(--card) / 0.95);
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px hsl(150 30% 10% / 0.08);
+  }
+
+  /* Card với glass effect */
+  .glass-card {
+    background: hsl(var(--card) / 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+}
+
+/* Hiệu ứng gió nhẹ đung đưa cho background - rất nhẹ nhàng */
+@keyframes gentle-wind {
+  0%, 100% {
+    transform: scale(1.02) translateX(0) translateY(0);
+  }
+  25% {
+    transform: scale(1.02) translateX(0.15%) translateY(-0.1%);
+  }
+  50% {
+    transform: scale(1.02) translateX(-0.1%) translateY(0.08%);
+  }
+  75% {
+    transform: scale(1.02) translateX(0.1%) translateY(0.05%);
+  }
+}
+
+/* Hiệu ứng lá cây đu đưa trong gió */
+@keyframes sway-gentle {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(2px) rotate(0.5deg);
+  }
+  50% {
+    transform: translateX(-1px) rotate(-0.3deg);
+  }
+  75% {
+    transform: translateX(1px) rotate(0.2deg);
+  }
+}
+
+.animate-sway {
+  animation: sway-gentle 8s ease-in-out infinite;
+}
+
+@layer components {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-earth {
+    background: var(--gradient-earth);
+  }
+
+  .gradient-glow {
+    background: var(--gradient-glow);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .text-gradient-hero {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-earth {
+    background: var(--gradient-earth);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .animate-grow {
+    animation: grow 2s ease-out;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes grow {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sparkle-delayed {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  25% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.animate-sparkle-delayed {
+  animation: sparkle-delayed 2.5s ease-in-out infinite;
+}
+
+/* ========== STAT ROW SHINE EFFECT ========== */
+@keyframes shine-sweep {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.stat-row-shine {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease-out;
+}
+
+.stat-row-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.stat-row-shine:hover {
+  transform: scale(1.02);
+}
+
+.stat-row-shine:hover::before {
+  animation: shine-sweep 0.6s ease-out forwards;
+}
+
+/* ========== END STAT ROW SHINE ========== */
+
+/* Celebration Modal Animations */
+@keyframes fly-coin {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(720deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.8), 0 0 80px rgba(255, 215, 0, 0.6);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Beautiful golden scrollbar for sidebar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255, 215, 0, 0.7), rgba(184, 134, 11, 0.6));
+  border-radius: 3px;
+  box-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(255, 215, 0, 0.9), rgba(184, 134, 11, 0.8));
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+.animate-fly-coin {
+  animation: fly-coin 3s ease-out forwards;
+}
+
+.animate-glow {
+  animation: glow 1.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* Đảm bảo các nút quan trọng luôn hiện trên mobile */
+@media (max-width: 768px) {
+  .page-wrapper,
+  .content-overlay,
+  .main-content {
+    overflow: visible !important;
+  }
+  
+  /* Cards chứa nút */
+  .border-primary\/20,
+  .border-accent\/20 {
+    overflow: visible !important;
+    position: relative !important;
+  }
+}
+
+/* ========================================
+   HONOR BOARD & TOP RANKING - TƯƠI SÁNG LẤP LÁNH
+   ======================================== */
+
+/* Starry sparkle effect */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes twinkle-slow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes float-star {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  25% { transform: translateY(-4px) translateX(3px); }
+  50% { transform: translateY(-6px) translateX(-2px); }
+  75% { transform: translateY(-3px) translateX(-4px); }
+}
+
+@keyframes golden-glow-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5), 
+                0 0 50px rgba(255, 215, 0, 0.25),
+                0 0 75px rgba(255, 215, 0, 0.15),
+                inset 0 0 25px rgba(255, 255, 255, 0.1);
+  }
+  50% { 
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.7), 
+                0 0 100px rgba(255, 215, 0, 0.4),
+                0 0 150px rgba(255, 215, 0, 0.2),
+                inset 0 0 40px rgba(255, 255, 255, 0.15);
+  }
+}
+
+@keyframes text-glow-pulse {
+  0%, 100% { 
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.7),
+                 0 0 30px rgba(255, 215, 0, 0.4),
+                 0 0 45px rgba(255, 215, 0, 0.2),
+                 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  50% { 
+    text-shadow: 0 0 25px rgba(255, 215, 0, 1),
+                 0 0 50px rgba(255, 215, 0, 0.6),
+                 0 0 75px rgba(255, 215, 0, 0.4),
+                 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@keyframes sparkle-fall {
+  0% { 
+    transform: translateY(-10px) rotate(0deg); 
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { 
+    transform: translateY(100%) rotate(360deg); 
+    opacity: 0;
+  }
+}
+
+@keyframes coin-spin {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+@keyframes spotlight-hover {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes laurel-glow {
+  0%, 100% { 
+    filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.5));
+  }
+  50% { 
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
+  }
+}
+
+@keyframes counter-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Hover pulse glow animation for golden borders - 3D effect */
+@keyframes border-pulse-glow {
+  0%, 100% { 
+    box-shadow: 
+      0 0 20px rgba(255, 215, 0, 0.4),
+      0 0 40px rgba(255, 215, 0, 0.2),
+      inset 0 0 15px rgba(255, 215, 0, 0.1),
+      0 4px 15px rgba(0, 0, 0, 0.3);
+    transform: translateY(0) scale(1);
+  }
+  50% { 
+    box-shadow: 
+      0 0 35px rgba(255, 215, 0, 0.7),
+      0 0 70px rgba(255, 215, 0, 0.4),
+      0 0 100px rgba(255, 215, 0, 0.2),
+      inset 0 0 25px rgba(255, 215, 0, 0.2),
+      0 8px 25px rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px) scale(1.01);
+  }
+}
+
+@keyframes border-shimmer {
+  0% { 
+    background-position: -200% center;
+  }
+  100% { 
+    background-position: 200% center;
+  }
+}
+
+@keyframes card-3d-float {
+  0%, 100% {
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0);
+    box-shadow: 
+      0 0 15px rgba(255, 215, 0, 0.3),
+      0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+  25% {
+    transform: perspective(1000px) rotateX(1deg) rotateY(-1deg) translateZ(5px);
+    box-shadow: 
+      0 0 25px rgba(255, 215, 0, 0.5),
+      0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(0deg) rotateY(1deg) translateZ(8px);
+    box-shadow: 
+      0 0 35px rgba(255, 215, 0, 0.6),
+      0 10px 25px rgba(0, 0, 0, 0.35);
+  }
+  75% {
+    transform: perspective(1000px) rotateX(-1deg) rotateY(0deg) translateZ(5px);
+    box-shadow: 
+      0 0 25px rgba(255, 215, 0, 0.5),
+      0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+.animate-twinkle-slow {
+  animation: twinkle-slow 4s ease-in-out infinite;
+}
+
+.animate-float-star {
+  animation: float-star 6s ease-in-out infinite;
+}
+
+.animate-golden-glow {
+  animation: golden-glow-pulse 5s ease-in-out infinite;
+}
+
+.animate-text-glow {
+  animation: text-glow-pulse 3s ease-in-out infinite;
+}
+
+.animate-sparkle-fall {
+  animation: sparkle-fall 8s linear infinite;
+}
+
+.animate-coin-spin {
+  animation: coin-spin 4s linear infinite;
+}
+
+.animate-laurel-glow {
+  animation: laurel-glow 2s ease-in-out infinite;
+}
+
+.animate-counter-pulse {
+  animation: counter-pulse 2s ease-in-out infinite;
+}
+
+/* Hover pulse glow classes */
+.honor-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.honor-card-hover:hover {
+  animation: border-pulse-glow 1.5s ease-in-out infinite;
+  border-color: #ffd700 !important;
+}
+
+.honor-card-3d {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.honor-card-3d:hover {
+  animation: card-3d-float 2s ease-in-out infinite;
+}
+
+/* Golden border shimmer on hover */
+.golden-border-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.golden-border-shimmer::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 215, 0, 0.3) 25%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 215, 0, 0.3) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.golden-border-shimmer:hover::before {
+  opacity: 1;
+  animation: border-shimmer 2s linear infinite;
+}
+
+/* Main container pulse glow */
+.main-board-glow {
+  transition: all 0.4s ease;
+}
+
+.main-board-glow:hover {
+  box-shadow: 
+    0 0 40px rgba(255, 215, 0, 0.7),
+    0 0 80px rgba(255, 215, 0, 0.4),
+    0 0 120px rgba(255, 215, 0, 0.2),
+    inset 0 0 30px rgba(255, 255, 255, 0.2) !important;
+  transform: scale(1.01);
+}
+
+/* FUN FARM Honor Board - Tươi sáng, ấm áp, lấp lánh */
+.cosmos-bg {
+  background: linear-gradient(
+    135deg,
+    hsl(142 45% 35%) 0%,
+    hsl(160 50% 40%) 20%,
+    hsl(195 55% 45%) 45%,
+    hsl(180 45% 42%) 70%,
+    hsl(45 70% 50%) 100%
+  );
+  position: relative;
+}
+
+.cosmos-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 30%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(255, 215, 0, 0.12) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cosmos-bg-compact {
+  background: linear-gradient(
+    135deg,
+    hsl(142 40% 38%) 0%,
+    hsl(175 45% 42%) 50%,
+    hsl(45 60% 48%) 100%
+  );
+  position: relative;
+}
+
+.cosmos-bg-compact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(255, 215, 0, 0.15) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Golden frame effect */
+.golden-frame {
+  border: 3px solid transparent;
+  background: 
+    linear-gradient(hsl(180 60% 10%), hsl(180 60% 10%)) padding-box,
+    linear-gradient(
+      135deg,
+      hsl(45 100% 60%) 0%,
+      hsl(50 100% 70%) 25%,
+      hsl(40 100% 50%) 50%,
+      hsl(50 100% 65%) 75%,
+      hsl(45 100% 55%) 100%
+    ) border-box;
+}
+
+/* Starfield pattern - Tươi sáng lấp lánh */
+.starfield {
+  background-image: 
+    radial-gradient(2px 2px at 10% 20%, rgba(255, 255, 255, 0.95) 0%, transparent 100%),
+    radial-gradient(2px 2px at 30% 40%, rgba(255, 215, 0, 0.9) 0%, transparent 100%),
+    radial-gradient(3px 3px at 50% 10%, rgba(255, 255, 255, 1) 0%, transparent 100%),
+    radial-gradient(2px 2px at 70% 60%, rgba(255, 255, 255, 0.9) 0%, transparent 100%),
+    radial-gradient(2px 2px at 90% 30%, rgba(255, 215, 0, 0.85) 0%, transparent 100%),
+    radial-gradient(3px 3px at 20% 80%, rgba(255, 255, 255, 0.95) 0%, transparent 100%),
+    radial-gradient(2px 2px at 40% 90%, rgba(255, 215, 0, 0.8) 0%, transparent 100%),
+    radial-gradient(2px 2px at 60% 70%, rgba(255, 255, 255, 0.85) 0%, transparent 100%),
+    radial-gradient(2px 2px at 80% 50%, rgba(255, 255, 255, 0.9) 0%, transparent 100%),
+    radial-gradient(3px 3px at 15% 55%, rgba(255, 215, 0, 0.75) 0%, transparent 100%),
+    radial-gradient(2px 2px at 45% 25%, rgba(255, 255, 255, 0.95) 0%, transparent 100%),
+    radial-gradient(2px 2px at 85% 85%, rgba(255, 215, 0, 0.8) 0%, transparent 100%),
+    radial-gradient(2px 2px at 25% 15%, rgba(255, 255, 255, 0.9) 0%, transparent 100%),
+    radial-gradient(3px 3px at 75% 35%, rgba(255, 215, 0, 0.85) 0%, transparent 100%),
+    radial-gradient(2px 2px at 55% 95%, rgba(255, 255, 255, 0.85) 0%, transparent 100%),
+    radial-gradient(2px 2px at 95% 75%, rgba(255, 215, 0, 0.8) 0%, transparent 100%);
+}
+
+/* Golden corner ornaments */
+.corner-ornament::before,
+.corner-ornament::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 4px solid;
+  border-image: linear-gradient(135deg, hsl(50 100% 65%), hsl(45 100% 55%), hsl(40 100% 60%)) 1;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.6));
+}
+
+.corner-ornament::before {
+  top: 6px;
+  left: 6px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-ornament::after {
+  bottom: 6px;
+  right: 6px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Extra sparkle rain animation */
+@keyframes sparkle-rain {
+  0% {
+    transform: translateY(-100%) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.sparkle-rain-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 1) 0%, rgba(255, 255, 255, 0.8) 50%, transparent 100%);
+  border-radius: 50%;
+  animation: sparkle-rain 6s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.8));
+}
+
+/* Bright stat box style */
+.honor-stat-box {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.1));
+  border: 2px solid rgba(255, 215, 0, 0.6);
+  box-shadow: 
+    0 0 15px rgba(255, 215, 0, 0.3),
+    inset 0 0 20px rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+.honor-stat-box:hover {
+  border-color: rgba(255, 215, 0, 0.9);
+  box-shadow: 
+    0 0 25px rgba(255, 215, 0, 0.5),
+    inset 0 0 30px rgba(255, 255, 255, 0.2);
+  transform: scale(1.02);
+}
